@@ -1,0 +1,13 @@
+{
+  "_help": "The listings this one combines. Each package keeps its zip where its own project publishes it. Add a listing here, then run python3 tools/build.py.",
+  "listing": {
+    "name": "E_DX packages (all)",
+    "id": "xyz.etworks.vpm",
+    "url": "https://vpm.etworks.xyz/vpm.json",
+    "author": "Maddie/Matta (E_DX)"
+  },
+  "sources": [
+    {"project": "VideoRBI", "home": "https://videorbi.etworks.xyz/", "listing": "https://videorbi.etworks.xyz/vpm.json"},
+    {"project": "EDX Live Weather", "home": "https://edx-x11.github.io/E_DX-s-weather-script/", "listing": "https://edx-x11.github.io/E_DX-s-weather-script/vpm.json"}
+  ]
+}
