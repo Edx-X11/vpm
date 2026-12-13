@@ -42,6 +42,37 @@ def merge(config, listings):
         sys.exit("No packages found: refusing to publish an empty listing")
     return packages, owners
 
+ME = "https://maddie.etworks.xyz/#me"
+# each package's stable id: the same one its project's own site uses, so search engines join them up
+APP_IDS = {"com.edx-x11.videorbi": "https://videorbi.etworks.xyz/#app"}
+# packages that are one part of a bigger project: their own id, marked as part of the project's
+PART_OF = {"com.edx-x11.commonrbi": "https://videorbi.etworks.xyz/#app", "com.edx-x11.weatherboard": "https://weather.etworks.xyz/#app"}
+
+
+def jsonld(config, packages):
+    items = []
+    for i, name in enumerate(sorted(packages)):
+        vers = packages[name]["versions"]
+        latest = vers[max(vers, key=vkey)]
+        app = {"@type": "SoftwareApplication", "@id": APP_IDS.get(name, "https://vpm.etworks.xyz/#" + name),
+               "name": latest["displayName"], "description": latest.get("description", ""), "softwareVersion": latest["version"],
+               "applicationCategory": "DeveloperApplication", "operatingSystem": "VRChat (Unity)",
+               "offers": {"@type": "Offer", "price": "0", "priceCurrency": "GBP"}, "author": {"@id": ME}}
+        if name in PART_OF:
+            app["isPartOf"] = {"@id": PART_OF[name]}
+        items.append({"@type": "ListItem", "position": i + 1, "item": app})
+    graph = [
+        {"@type": "Person", "@id": ME, "name": "Maddie/Matta", "alternateName": ["E_DX", "Edx-X11", "Maddie", "Matta"],
+         "url": "https://maddie.etworks.xyz/", "sameAs": ["https://github.com/Edx-X11", "https://etworks.xyz/"]},
+        {"@type": "CollectionPage", "@id": "https://vpm.etworks.xyz/#page", "url": "https://vpm.etworks.xyz/",
+         "name": "E_DX VRChat packages", "inLanguage": "en-GB", "author": {"@id": ME}, "publisher": {"@id": ME},
+         "description": "One VRChat Creator Companion (VCC) listing for every VRChat package by Maddie/Matta (E_DX).",
+         "isPartOf": {"@id": "https://etworks.xyz/#site"},
+         "mainEntity": {"@type": "ItemList", "numberOfItems": len(items), "itemListElement": items}},
+    ]
+    return json.dumps({"@context": "https://schema.org", "@graph": graph}, ensure_ascii=False, indent=1).replace("</", "<\\/")
+
+
 def page(config, packages, owners):
     rows = []
     for name in sorted(packages, key=lambda n: packages[n]["versions"][max(packages[n]["versions"], key=vkey)]["displayName"].lower()):
@@ -61,7 +92,8 @@ def page(config, packages, owners):
     return (tpl.replace("@LISTING@", html.escape(url))
                .replace("@ADD@", "vcc://vpm/addRepo?url=" + urllib.request.quote(url, safe=""))
                .replace("@COUNT@", str(len(packages)))
-               .replace("@PACKAGES@", "\n".join(rows)))
+               .replace("@PACKAGES@", "\n".join(rows))
+               .replace("@JSONLD@", jsonld(config, packages)))
 
 def main():
     config = json.load(open(os.path.join(ROOT, "sources.json"), encoding="utf-8"))
