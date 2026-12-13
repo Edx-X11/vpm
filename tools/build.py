@@ -1,0 +1,90 @@
+#!/usr/bin/env python3
+# Builds vpm.etworks.xyz: one VRChat Creator Companion listing for every E_DX package. (c) 2026 Maddie/Matta (E_DX). MIT.
+"""Combines the listings in sources.json into _site/vpm.json, plus a page that lists the packages.
+
+  python3 tools/build.py                      fetch every listing and build _site/
+  python3 tools/build.py --from DIR           read the listings from DIR/<n>.json instead (n = position in sources.json)
+
+A package's zip is not copied: each version keeps the url and zipSHA256 its own project published, so VCC downloads
+it from there. If a listing can't be fetched the build fails, so a bad run never publishes a listing with packages missing.
+"""
+import html, json, os, re, shutil, sys, urllib.request
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+NAME = re.compile(r"^[a-z0-9][a-z0-9._-]*$")
+VERSION = re.compile(r"^\d+\.\d+\.\d+(?:[-+][0-9A-Za-z.-]+)?$")
+
+def vkey(v):
+    core, _, pre = v.partition("-")
+    return tuple(int(x) for x in core.split("+")[0].split(".")), pre == "", pre
+
+def fetch(url):
+    req = urllib.request.Request(url, headers={"User-Agent": "vpm.etworks.xyz build"})
+    with urllib.request.urlopen(req, timeout=30) as r:
+        return json.load(r)
+
+def merge(config, listings):
+    packages, owners = {}, {}
+    for src, data in zip(config["sources"], listings):
+        for name, pkg in data.get("packages", {}).items():
+            if not NAME.match(name):
+                sys.exit(f"{src['project']}: bad package name {name!r}")
+            if name in owners and owners[name] != src["project"]:
+                sys.exit(f"{name} is in both {owners[name]} and {src['project']}: one listing must own it")
+            owners[name] = src["project"]
+            for ver, entry in pkg.get("versions", {}).items():
+                if not VERSION.match(ver) or entry.get("version") != ver or entry.get("name") != name:
+                    sys.exit(f"{src['project']}: {name} {ver} doesn't match its own manifest")
+                if not str(entry.get("url", "")).startswith("https://"):
+                    sys.exit(f"{src['project']}: {name} {ver} has no https download")
+                packages.setdefault(name, {"versions": {}})["versions"][ver] = entry
+    if not packages:
+        sys.exit("No packages found: refusing to publish an empty listing")
+    return packages, owners
+
+def page(config, packages, owners):
+    rows = []
+    for name in sorted(packages, key=lambda n: packages[n]["versions"][max(packages[n]["versions"], key=vkey)]["displayName"].lower()):
+        vers = packages[name]["versions"]
+        latest = vers[max(vers, key=vkey)]
+        src = next(s for s in config["sources"] if s["project"] == owners[name])
+        deps = latest.get("vpmDependencies") or {}
+        need = ", ".join(f"{html.escape(k)} {html.escape(v)}" for k, v in sorted(deps.items())) or "nothing else"
+        rows.append(
+            f'<li><div class="pkg-head"><h3>{html.escape(latest["displayName"])}</h3>'
+            f'<span class="ver">{html.escape(latest["version"])}</span></div>'
+            f'<p>{html.escape(latest.get("description", ""))}</p>'
+            f'<p class="meta"><code>{html.escape(name)}</code><span>Needs {need}</span>'
+            f'<span>Part of <a href="{html.escape(src["home"])}">{html.escape(src["project"])}</a></span></p></li>')
+    url = config["listing"]["url"]
+    tpl = open(os.path.join(ROOT, "site", "index.template.html"), encoding="utf-8").read()
+    return (tpl.replace("@LISTING@", html.escape(url))
+               .replace("@ADD@", "vcc://vpm/addRepo?url=" + urllib.request.quote(url, safe=""))
+               .replace("@COUNT@", str(len(packages)))
+               .replace("@PACKAGES@", "\n".join(rows)))
+
+def main():
+    config = json.load(open(os.path.join(ROOT, "sources.json"), encoding="utf-8"))
+    if "--from" in sys.argv:
+        d = sys.argv[sys.argv.index("--from") + 1]
+        listings = [json.load(open(os.path.join(d, f"{i}.json"), encoding="utf-8")) for i in range(len(config["sources"]))]
+    else:
+        listings = [fetch(s["listing"]) for s in config["sources"]]
+    packages, owners = merge(config, listings)
+
+    out = os.path.join(ROOT, "_site")
+    shutil.rmtree(out, ignore_errors=True)
+    shutil.copytree(os.path.join(ROOT, "site"), out, ignore=shutil.ignore_patterns("index.template.html"))
+    with open(os.path.join(out, "vpm.json"), "w", encoding="utf-8") as f:
+        json.dump(dict(config["listing"], packages=packages), f, indent=2, ensure_ascii=False)
+    with open(os.path.join(out, "index.html"), "w", encoding="utf-8") as f:
+        f.write(page(config, packages, owners))
+    with open(os.path.join(out, "robots.txt"), "w") as f:
+        f.write("User-agent: *\nAllow: /\n\nSitemap: https://vpm.etworks.xyz/sitemap.xml\n")
+    with open(os.path.join(out, "sitemap.xml"), "w") as f:
+        f.write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+                "  <url><loc>https://vpm.etworks.xyz/</loc></url>\n</urlset>\n")
+    print(f"Built _site/: {len(packages)} packages from {len(listings)} listings.")
+
+if __name__ == "__main__":
+    main()
