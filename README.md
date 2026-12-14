@@ -19,16 +19,16 @@
 | VideoRBI (`com.edx-x11.videorbi`) | [VideoRBI](https://github.com/Edx-X11/VideoRBI) |
 | CommonRBI (`com.edx-x11.commonrbi`) | [VideoRBI](https://github.com/Edx-X11/VideoRBI) |
 | E_DX Weather Board (`com.edx-x11.weatherboard`) | [EDX Live Weather](https://github.com/Edx-X11/E_DX-s-weather-script) |
-| E_DX Udon Core (`com.edx-x11.udoncore`) | [RBI Seedgen](https://github.com/Edx-X11/seedgen) |
-| E_DX Studio (`com.edx-x11.studio`) | [RBI Seedgen](https://github.com/Edx-X11/seedgen) |
-| RBI Seed Board (`com.edx-x11.seedboard`) | [RBI Seedgen](https://github.com/Edx-X11/seedgen) |
-| RBI Atmos (`com.edx-x11.atmos`) | [RBI Seedgen](https://github.com/Edx-X11/seedgen) |
-| RBI BaaBucks (`com.edx-x11.baabucks`) | [RBI Seedgen](https://github.com/Edx-X11/seedgen) |
-| RBI World Kit (`com.edx-x11.worldkit`) | [RBI Seedgen](https://github.com/Edx-X11/seedgen) |
-| RBI World Tools (`com.edx-x11.worldtools`) | [RBI Seedgen](https://github.com/Edx-X11/seedgen) |
-| EDX Days for VRChat (`com.edx-x11.days`) | [EDX Days](https://github.com/Edx-X11/Calc-Days) |
-| Daily Baa for VRChat (`com.edx-x11.dailybaa`) | [Daily Baa](https://github.com/Edx-X11/NumberGuessingGame) |
-| EDX Terminal Arcade for VRChat (`com.edx-x11.arcade`) | [EDX Terminal Arcade](https://github.com/Edx-X11/edx-s-number-game) |
+| E_DX Udon Core (`com.edx-x11.udoncore`) | [RBI Seedgen](https://github.com/Edx-X11/RBI-Seedgen) |
+| E_DX Studio (`com.edx-x11.studio`) | [RBI Seedgen](https://github.com/Edx-X11/RBI-Seedgen) |
+| RBI Seed Board (`com.edx-x11.seedboard`) | [RBI Seedgen](https://github.com/Edx-X11/RBI-Seedgen) |
+| RBI Atmos (`com.edx-x11.atmos`) | [RBI Seedgen](https://github.com/Edx-X11/RBI-Seedgen) |
+| RBI BaaBucks (`com.edx-x11.baabucks`) | [RBI Seedgen](https://github.com/Edx-X11/RBI-Seedgen) |
+| RBI World Kit (`com.edx-x11.worldkit`) | [RBI Seedgen](https://github.com/Edx-X11/RBI-Seedgen) |
+| RBI World Tools (`com.edx-x11.worldtools`) | [RBI Seedgen](https://github.com/Edx-X11/RBI-Seedgen) |
+| EDX Days for VRChat (`com.edx-x11.days`) | [EDX Days](https://github.com/Edx-X11/EDX-Days) |
+| Daily Baa for VRChat (`com.edx-x11.dailybaa`) | [Daily Baa](https://github.com/Edx-X11/Daily-Baa) |
+| EDX Terminal Arcade for VRChat (`com.edx-x11.arcade`) | [EDX Terminal Arcade](https://github.com/Edx-X11/EDX-Terminal-Arcade) |
 
 ## How it works
 
