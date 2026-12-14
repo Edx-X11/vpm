@@ -10,6 +10,12 @@ One [VRChat Creator Companion](https://vcc.docs.vrchat.com/) listing for every V
 | VideoRBI (`com.edx-x11.videorbi`) | [VideoRBI](https://github.com/Edx-X11/VideoRBI) |
 | CommonRBI (`com.edx-x11.commonrbi`) | [VideoRBI](https://github.com/Edx-X11/VideoRBI) |
 | E_DX Weather Board (`com.edx-x11.weatherboard`) | [EDX Live Weather](https://github.com/Edx-X11/E_DX-s-weather-script) |
+| E_DX Udon Core (`com.edx-x11.udoncore`) | [RBI Seedgen](https://github.com/Edx-X11/seedgen) |
+| E_DX Studio (`com.edx-x11.studio`) | [RBI Seedgen](https://github.com/Edx-X11/seedgen) |
+| RBI Seed Board (`com.edx-x11.seedboard`) | [RBI Seedgen](https://github.com/Edx-X11/seedgen) |
+| EDX Days for VRChat (`com.edx-x11.days`) | [EDX Days](https://github.com/Edx-X11/Calc-Days) |
+| Daily Baa for VRChat (`com.edx-x11.dailybaa`) | [Daily Baa](https://github.com/Edx-X11/NumberGuessingGame) |
+| EDX Terminal Arcade for VRChat (`com.edx-x11.arcade`) | [EDX Terminal Arcade](https://github.com/Edx-X11/edx-s-number-game) |
 
 ## How it works
 
