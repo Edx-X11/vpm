@@ -49,7 +49,9 @@ APP_IDS = {"com.edx-x11.videorbi": "https://videorbi.etworks.xyz/#app"}
 PART_OF = {"com.edx-x11.commonrbi": "https://videorbi.etworks.xyz/#app", "com.edx-x11.weatherboard": "https://weather.etworks.xyz/#app",
            "com.edx-x11.udoncore": "https://seeds.etworks.xyz/#app", "com.edx-x11.studio": "https://seeds.etworks.xyz/#app",
            "com.edx-x11.seedboard": "https://seeds.etworks.xyz/#app", "com.edx-x11.days": "https://days.etworks.xyz/#app",
-           "com.edx-x11.dailybaa": "https://guess.etworks.xyz/#app", "com.edx-x11.arcade": "https://arcade.etworks.xyz/#app"}
+           "com.edx-x11.dailybaa": "https://guess.etworks.xyz/#app", "com.edx-x11.arcade": "https://arcade.etworks.xyz/#app",
+           "com.edx-x11.atmos": "https://seeds.etworks.xyz/#app", "com.edx-x11.baabucks": "https://seeds.etworks.xyz/#app",
+           "com.edx-x11.worldkit": "https://seeds.etworks.xyz/#app", "com.edx-x11.worldtools": "https://seeds.etworks.xyz/#app"}
 
 
 def jsonld(config, packages):
