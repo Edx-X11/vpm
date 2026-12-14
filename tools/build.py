@@ -8,7 +8,7 @@
 A package's zip is not copied: each version keeps the url and zipSHA256 its own project published, so VCC downloads
 it from there. If a listing can't be fetched the build fails, so a bad run never publishes a listing with packages missing.
 """
-import html, json, os, re, shutil, sys, urllib.request
+import html, json, os, re, shutil, sys, urllib.parse, urllib.request
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 NAME = re.compile(r"^[a-z0-9][a-z0-9._-]*$")
@@ -24,20 +24,31 @@ def fetch(url):
         return json.load(r)
 
 def merge(config, listings):
-    packages, owners = {}, {}
+    packages, owners, carried = {}, {}, {}
     for src, data in zip(config["sources"], listings):
+        home = urllib.parse.urlsplit(src["home"]).netloc
         for name, pkg in data.get("packages", {}).items():
             if not NAME.match(name):
                 sys.exit(f"{src['project']}: bad package name {name!r}")
-            if name in owners and owners[name] != src["project"]:
-                sys.exit(f"{name} is in both {owners[name]} and {src['project']}: one listing must own it")
-            owners[name] = src["project"]
-            for ver, entry in pkg.get("versions", {}).items():
+            versions = pkg.get("versions", {})
+            # A listing may carry a copy of a package it depends on (Daily Baa lists Udon Core so VCC can install it).
+            # Its downloads point at the project that owns it; only that project's listing claims the package.
+            own = any(urllib.parse.urlsplit(str(e.get("url", ""))).netloc == home for e in versions.values())
+            if own:
+                if name in owners and owners[name] != src["project"]:
+                    sys.exit(f"{name} is in both {owners[name]} and {src['project']}: one listing must own it")
+                owners[name] = src["project"]
+            for ver, entry in versions.items():
                 if not VERSION.match(ver) or entry.get("version") != ver or entry.get("name") != name:
                     sys.exit(f"{src['project']}: {name} {ver} doesn't match its own manifest")
                 if not str(entry.get("url", "")).startswith("https://"):
                     sys.exit(f"{src['project']}: {name} {ver} has no https download")
-                packages.setdefault(name, {"versions": {}})["versions"][ver] = entry
+                carried.setdefault(name, src["project"])
+                have = packages.setdefault(name, {"versions": {}})["versions"]
+                if own or ver not in have:
+                    have[ver] = entry
+    for name, project in carried.items():
+        owners.setdefault(name, project)   # a copy whose own listing isn't in sources.json
     if not packages:
         sys.exit("No packages found: refusing to publish an empty listing")
     return packages, owners
