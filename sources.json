@@ -8,6 +8,10 @@
   },
   "sources": [
     {"project": "VideoRBI", "home": "https://videorbi.etworks.xyz/", "listing": "https://videorbi.etworks.xyz/vpm.json"},
-    {"project": "EDX Live Weather", "home": "https://edx-x11.github.io/E_DX-s-weather-script/", "listing": "https://edx-x11.github.io/E_DX-s-weather-script/vpm.json"}
+    {"project": "EDX Live Weather", "home": "https://edx-x11.github.io/E_DX-s-weather-script/", "listing": "https://edx-x11.github.io/E_DX-s-weather-script/vpm.json"},
+    {"project": "RBI Seedgen", "home": "https://seeds.etworks.xyz/", "listing": "https://seeds.etworks.xyz/vpm.json"},
+    {"project": "EDX Days", "home": "https://days.etworks.xyz/", "listing": "https://days.etworks.xyz/vpm.json"},
+    {"project": "Daily Baa", "home": "https://guess.etworks.xyz/", "listing": "https://guess.etworks.xyz/vpm.json"},
+    {"project": "EDX Terminal Arcade", "home": "https://arcade.etworks.xyz/", "listing": "https://arcade.etworks.xyz/vpm.json"}
   ]
 }
