@@ -117,7 +117,16 @@ def main():
         d = sys.argv[sys.argv.index("--from") + 1]
         listings = [json.load(open(os.path.join(d, f"{i}.json"), encoding="utf-8")) for i in range(len(config["sources"]))]
     else:
-        listings = [fetch(s["listing"]) for s in config["sources"]]
+        listings = []
+        for s in config["sources"]:
+            try:
+                listings.append(fetch(s["listing"]))
+            except Exception as e:
+                # A new project's listing may not be served yet; "optional" lets the build go on without it.
+                if not s.get("optional"):
+                    raise
+                print(f"note: {s['project']} listing not reachable yet ({e}); skipped")
+                listings.append({"packages": {}})
     packages, owners = merge(config, listings)
 
     out = os.path.join(ROOT, "_site")
