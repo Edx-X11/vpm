@@ -1,5 +1,5 @@
 name: Pages
-# Rebuilds the combined listing from each project's own listing, so a new release shows up within the hour.
+# Rebuilds the combined listing from each project's own listing, so a new release shows up within about ten minutes.
 on:
   push:
     branches: [main]
