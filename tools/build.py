@@ -62,7 +62,7 @@ PART_OF = {"com.edx-x11.commonrbi": "https://videorbi.etworks.xyz/#app", "com.ed
            "com.edx-x11.seedboard": "https://seeds.etworks.xyz/#app", "com.edx-x11.days": "https://days.etworks.xyz/#app",
            "com.edx-x11.dailybaa": "https://guess.etworks.xyz/#app", "com.edx-x11.arcade": "https://arcade.etworks.xyz/#app",
            "com.edx-x11.atmos": "https://seeds.etworks.xyz/#app", "com.edx-x11.baabucks": "https://seeds.etworks.xyz/#app",
-           "com.edx-x11.punked": "https://seeds.etworks.xyz/#app", "com.edx-x11.weathered": "https://seeds.etworks.xyz/#app", "com.edx-x11.blocks": "https://seeds.etworks.xyz/#app", "com.edx-x11.worldkit": "https://seeds.etworks.xyz/#app", "com.edx-x11.worldtools": "https://seeds.etworks.xyz/#app"}
+           "com.edx-x11.punked": "https://seeds.etworks.xyz/#app", "com.edx-x11.unxroom": "https://unx.etworks.xyz/#app", "com.edx-x11.weathered": "https://seeds.etworks.xyz/#app", "com.edx-x11.blocks": "https://seeds.etworks.xyz/#app", "com.edx-x11.worldkit": "https://seeds.etworks.xyz/#app", "com.edx-x11.worldtools": "https://seeds.etworks.xyz/#app"}
 
 
 def jsonld(config, packages):
@@ -117,7 +117,16 @@ def main():
         d = sys.argv[sys.argv.index("--from") + 1]
         listings = [json.load(open(os.path.join(d, f"{i}.json"), encoding="utf-8")) for i in range(len(config["sources"]))]
     else:
-        listings = [fetch(s["listing"]) for s in config["sources"]]
+        listings = []
+        for s in config["sources"]:
+            try:
+                listings.append(fetch(s["listing"]))
+            except Exception as e:
+                # A new project's listing may not be served yet; "optional" lets the build go on without it.
+                if not s.get("optional"):
+                    raise
+                print(f"note: {s['project']} listing not reachable yet ({e}); skipped")
+                listings.append({"packages": {}})
     packages, owners = merge(config, listings)
 
     out = os.path.join(ROOT, "_site")

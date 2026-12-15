@@ -24,11 +24,15 @@
 | RBI Seed Board (`com.edx-x11.seedboard`) | [RBI Seedgen](https://github.com/Edx-X11/RBI-Seedgen) |
 | RBI Atmos (`com.edx-x11.atmos`) | [RBI Seedgen](https://github.com/Edx-X11/RBI-Seedgen) |
 | RBI BaaBucks (`com.edx-x11.baabucks`) | [RBI Seedgen](https://github.com/Edx-X11/RBI-Seedgen) |
+| RBI Punked (`com.edx-x11.punked`) | [RBI Seedgen](https://github.com/Edx-X11/RBI-Seedgen) |
+| RBI Weathered (`com.edx-x11.weathered`) | [RBI Seedgen](https://github.com/Edx-X11/RBI-Seedgen) |
+| RBI Blocks & Cel (`com.edx-x11.blocks`) | [RBI Seedgen](https://github.com/Edx-X11/RBI-Seedgen) |
 | RBI World Kit (`com.edx-x11.worldkit`) | [RBI Seedgen](https://github.com/Edx-X11/RBI-Seedgen) |
 | RBI World Tools (`com.edx-x11.worldtools`) | [RBI Seedgen](https://github.com/Edx-X11/RBI-Seedgen) |
 | EDX Days for VRChat (`com.edx-x11.days`) | [EDX Days](https://github.com/Edx-X11/EDX-Days) |
 | Daily Baa for VRChat (`com.edx-x11.dailybaa`) | [Daily Baa](https://github.com/Edx-X11/Daily-Baa) |
 | EDX Terminal Arcade for VRChat (`com.edx-x11.arcade`) | [EDX Terminal Arcade](https://github.com/Edx-X11/EDX-Terminal-Arcade) |
+| RBI UnX Room (`com.edx-x11.unxroom`) | [RBI UnX WorldTools](https://github.com/Edx-X11/RBI-UnX-WorldTools) |
 
 ## How it works
 

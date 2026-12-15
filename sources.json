@@ -12,6 +12,7 @@
     {"project": "RBI Seedgen", "home": "https://seeds.etworks.xyz/", "listing": "https://seeds.etworks.xyz/vpm.json"},
     {"project": "EDX Days", "home": "https://days.etworks.xyz/", "listing": "https://days.etworks.xyz/vpm.json"},
     {"project": "Daily Baa", "home": "https://guess.etworks.xyz/", "listing": "https://guess.etworks.xyz/vpm.json"},
-    {"project": "EDX Terminal Arcade", "home": "https://arcade.etworks.xyz/", "listing": "https://arcade.etworks.xyz/vpm.json"}
+    {"project": "EDX Terminal Arcade", "home": "https://arcade.etworks.xyz/", "listing": "https://arcade.etworks.xyz/vpm.json"},
+    {"project": "RBI UnX WorldTools", "home": "https://unx.etworks.xyz/", "listing": "https://unx.etworks.xyz/vpm.json", "optional": true}
   ]
 }
