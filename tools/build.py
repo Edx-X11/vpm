@@ -62,7 +62,7 @@ PART_OF = {"com.edx-x11.commonrbi": "https://videorbi.etworks.xyz/#app", "com.ed
            "com.edx-x11.seedboard": "https://seeds.etworks.xyz/#app", "com.edx-x11.days": "https://days.etworks.xyz/#app",
            "com.edx-x11.dailybaa": "https://guess.etworks.xyz/#app", "com.edx-x11.arcade": "https://arcade.etworks.xyz/#app",
            "com.edx-x11.atmos": "https://seeds.etworks.xyz/#app", "com.edx-x11.baabucks": "https://seeds.etworks.xyz/#app",
-           "com.edx-x11.punked": "https://seeds.etworks.xyz/#app", "com.edx-x11.weathered": "https://seeds.etworks.xyz/#app", "com.edx-x11.worldkit": "https://seeds.etworks.xyz/#app", "com.edx-x11.worldtools": "https://seeds.etworks.xyz/#app"}
+           "com.edx-x11.punked": "https://seeds.etworks.xyz/#app", "com.edx-x11.weathered": "https://seeds.etworks.xyz/#app", "com.edx-x11.blocks": "https://seeds.etworks.xyz/#app", "com.edx-x11.worldkit": "https://seeds.etworks.xyz/#app", "com.edx-x11.worldtools": "https://seeds.etworks.xyz/#app"}
 
 
 def jsonld(config, packages):
