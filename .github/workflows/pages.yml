@@ -1,10 +1,12 @@
 name: Pages
-# Rebuilds the combined listing from each project's own listing, so a new release shows up within the hour.
+# Rebuilds the combined listing from each project's own listing. A package release asks for a rebuild straight away
+# (when that repo has the VPM_DISPATCH secret); the schedule is the catch-all, twice an hour. GitHub only starts a
+# schedule once a change to it lands on main, and can run it late when busy.
 on:
   push:
     branches: [main]
   schedule:
-    - cron: '17 * * * *'
+    - cron: '7,37 * * * *'
   workflow_dispatch:
 permissions:
   contents: read
