@@ -20,3 +20,4 @@
 | EDX Terminal Arcade for VRChat | A terminal cabinet and a game cabinet with Tetris, Pong, Minesweeper and Mahjong. | [Terminal Arcade](https://github.com/Edx-X11/EDX-Terminal-Arcade/wiki) |
 | RBI UnX Room | Retro Y2K room props: CRTs for the video player, lava lamp, fish tank, segment clocks, boombox, rainy glass, night-room lighting. | [UnX WorldTools](https://github.com/Edx-X11/RBI-UnX-WorldTools/wiki/UnX-Room) |
 | RBI UnX City | The rainy city outside the window: tower stacker, cables and fairy lights, cut-out skyline, neon river, viaduct train, roof beacon, sign flicker, A/B/C views. | [UnX WorldTools](https://github.com/Edx-X11/RBI-UnX-WorldTools/wiki/UnX-City) |
+| RBI UnX OS | A computer inside VRChat: E_DX Rose desktop, eight screensavers, Notes, Photos, Music, Weather, Clock, Sticky Notes and games, each also as a world panel. | [UnX WorldTools](https://github.com/Edx-X11/RBI-UnX-WorldTools/wiki/UnX-OS) |
