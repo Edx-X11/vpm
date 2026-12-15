@@ -33,6 +33,7 @@
 | Daily Baa for VRChat (`com.edx-x11.dailybaa`) | [Daily Baa](https://github.com/Edx-X11/Daily-Baa) |
 | EDX Terminal Arcade for VRChat (`com.edx-x11.arcade`) | [EDX Terminal Arcade](https://github.com/Edx-X11/EDX-Terminal-Arcade) |
 | RBI UnX Room (`com.edx-x11.unxroom`) | [RBI UnX WorldTools](https://github.com/Edx-X11/RBI-UnX-WorldTools) |
+| RBI UnX City (`com.edx-x11.unxcity`) | [RBI UnX WorldTools](https://github.com/Edx-X11/RBI-UnX-WorldTools) |
 
 ## How it works
 

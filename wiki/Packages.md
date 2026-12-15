@@ -19,3 +19,4 @@
 | Daily Baa for VRChat | The Sheep Field: today's number game for the whole instance. | [Daily Baa](https://github.com/Edx-X11/Daily-Baa/wiki) |
 | EDX Terminal Arcade for VRChat | A terminal cabinet and a game cabinet with Tetris, Pong, Minesweeper and Mahjong. | [Terminal Arcade](https://github.com/Edx-X11/EDX-Terminal-Arcade/wiki) |
 | RBI UnX Room | Retro Y2K room props: CRTs for the video player, lava lamp, fish tank, segment clocks, boombox, rainy glass, night-room lighting. | [UnX WorldTools](https://github.com/Edx-X11/RBI-UnX-WorldTools/wiki/UnX-Room) |
+| RBI UnX City | The rainy city outside the window: tower stacker, cables and fairy lights, cut-out skyline, neon river, viaduct train, roof beacon, sign flicker, A/B/C views. | [UnX WorldTools](https://github.com/Edx-X11/RBI-UnX-WorldTools/wiki/UnX-City) |
